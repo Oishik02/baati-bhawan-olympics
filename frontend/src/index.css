@@ -1,0 +1,323 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --saffron: #FF6B00;
+    --saffron-light: #FF9933;
+    --ghee: #FFB300;
+    --ghee-light: #FFD700;
+    --dal: #D4A017;
+    --spicy: #DC2626;
+    --spicy-light: #EF4444;
+    --dark-900: #0A0A0F;
+    --dark-800: #12121A;
+    --dark-700: #1A1A2E;
+    --glass-bg: rgba(255, 107, 0, 0.07);
+    --glass-border: rgba(255, 107, 0, 0.2);
+    --glass-hover: rgba(255, 107, 0, 0.12);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--dark-900);
+    color: #f1f5f9;
+    font-family: 'Inter', system-ui, sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: var(--saffron);
+    color: #fff;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--dark-900);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--saffron);
+    border-radius: 3px;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply relative overflow-hidden rounded-2xl border;
+    background: rgba(255, 107, 0, 0.06);
+    border-color: rgba(255, 107, 0, 0.18);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    transition: all 0.3s ease;
+  }
+
+  .glass-card:hover {
+    background: rgba(255, 107, 0, 0.11);
+    border-color: rgba(255, 107, 0, 0.35);
+    box-shadow: 0 8px 40px rgba(255, 107, 0, 0.15), 0 0 0 1px rgba(255, 107, 0, 0.1);
+  }
+
+  .neo-card {
+    @apply relative rounded-xl border-2;
+    border-color: var(--saffron);
+    background: var(--dark-800);
+    box-shadow: 4px 4px 0px var(--saffron);
+    transition: all 0.2s ease;
+  }
+
+  .neo-card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0px var(--saffron);
+  }
+
+  .neo-btn {
+    @apply relative px-6 py-3 font-bold rounded-lg border-2 transition-all duration-200 cursor-pointer;
+    border-color: var(--saffron);
+    background: var(--saffron);
+    color: #fff;
+    box-shadow: 3px 3px 0px rgba(0, 0, 0, 0.5);
+  }
+
+  .neo-btn:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.6);
+  }
+
+  .neo-btn:active {
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0px rgba(0, 0, 0, 0.5);
+  }
+
+  .neo-btn-outline {
+    @apply neo-btn;
+    background: transparent;
+    color: var(--saffron);
+  }
+
+  .neo-btn-outline:hover {
+    background: var(--saffron);
+    color: #fff;
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, var(--saffron-light) 0%, var(--ghee-light) 50%, var(--spicy) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .gradient-text-gold {
+    background: linear-gradient(135deg, #FFD700 0%, var(--ghee) 50%, var(--dal) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .section-title {
+    @apply text-4xl md:text-6xl font-display tracking-wide mb-4;
+    font-family: 'Bebas Neue', sans-serif;
+  }
+
+  .glow-saffron {
+    text-shadow: 0 0 20px rgba(255, 107, 0, 0.6), 0 0 40px rgba(255, 107, 0, 0.3);
+  }
+
+  .glow-gold {
+    text-shadow: 0 0 20px rgba(255, 179, 0, 0.6), 0 0 40px rgba(255, 179, 0, 0.3);
+  }
+
+  .bg-noise {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.05'/%3E%3C/svg%3E");
+  }
+
+  .medal-gold {
+    background: linear-gradient(135deg, #FFD700, #FFA500);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .medal-silver {
+    background: linear-gradient(135deg, #C0C0C0, #A8A8A8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .medal-bronze {
+    background: linear-gradient(135deg, #CD7F32, #A0522D);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .rank-badge-1 {
+    background: linear-gradient(135deg, #FFD700, #FFA500);
+    color: #000;
+  }
+
+  .rank-badge-2 {
+    background: linear-gradient(135deg, #C0C0C0, #A8A8A8);
+    color: #000;
+  }
+
+  .rank-badge-3 {
+    background: linear-gradient(135deg, #CD7F32, #A0522D);
+    color: #fff;
+  }
+
+  .page-enter {
+    animation: pageEnter 0.5s ease forwards;
+  }
+
+  @keyframes pageEnter {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .hero-bg {
+    background:
+      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(255, 107, 0, 0.15) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 80% 80%, rgba(255, 179, 0, 0.08) 0%, transparent 50%),
+      radial-gradient(ellipse 40% 30% at 10% 90%, rgba(220, 38, 38, 0.06) 0%, transparent 40%),
+      #0A0A0F;
+  }
+
+  .input-glass {
+    @apply w-full px-4 py-3 rounded-xl border outline-none transition-all duration-200;
+    background: rgba(255, 107, 0, 0.05);
+    border-color: rgba(255, 107, 0, 0.2);
+    color: #f1f5f9;
+  }
+
+  .input-glass:focus {
+    border-color: var(--saffron);
+    background: rgba(255, 107, 0, 0.08);
+    box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.15);
+  }
+
+  .input-glass::placeholder {
+    color: rgba(241, 245, 249, 0.35);
+  }
+
+  .tag {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold;
+    background: rgba(255, 107, 0, 0.15);
+    color: var(--saffron-light);
+    border: 1px solid rgba(255, 107, 0, 0.25);
+  }
+
+  .tag-green {
+    background: rgba(34, 197, 94, 0.12);
+    color: #4ade80;
+    border-color: rgba(34, 197, 94, 0.25);
+  }
+
+  .tag-blue {
+    background: rgba(59, 130, 246, 0.12);
+    color: #60a5fa;
+    border-color: rgba(59, 130, 246, 0.25);
+  }
+
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 107, 0, 0.4), transparent);
+    @apply my-8;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Flame particle effect for hero */
+.flame-container {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.flame-particle {
+  position: absolute;
+  bottom: -10px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  animation: riseUp linear infinite;
+}
+
+@keyframes riseUp {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-100vh) scale(0);
+    opacity: 0;
+  }
+}
+
+/* Olympic rings decoration */
+.olympic-ring {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 4px solid;
+  display: inline-block;
+}
+
+/* Responsive table */
+.responsive-table {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Timeline connector */
+.timeline-connector {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--saffron), var(--ghee), var(--spicy));
+  transform: translateX(-50%);
+}
+
+@media (max-width: 768px) {
+  .timeline-connector {
+    left: 24px;
+  }
+}
