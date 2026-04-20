@@ -5,7 +5,7 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
 from dotenv import load_dotenv
 from database import engine, Base
-from routers import players, events, leaderboard, registrations, rules
+from routers import players, events, leaderboard, registrations, rules, auth
 
 load_dotenv()
 
@@ -25,6 +25,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+app.include_router(auth.router)
 app.include_router(players.router)
 app.include_router(events.router)
 app.include_router(leaderboard.router)

@@ -3,7 +3,11 @@ Run this script once to seed the database with initial data.
 Usage: python seed.py
 """
 from database import SessionLocal, engine, Base
+from passlib.context import CryptContext
 import models
+
+pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+DEFAULT_PASSWORD = "bbo@2025"
 
 Base.metadata.create_all(bind=engine)
 
@@ -141,7 +145,9 @@ players = [
     },
 ]
 
+hashed = pwd_context.hash(DEFAULT_PASSWORD)
 for p in players:
+    p["password_hash"] = hashed
     db.add(models.Player(**p))
 db.commit()
 
@@ -267,6 +273,30 @@ events = [
         "max_points": 10,
         "icon": "🏊",
     },
+    {
+        "name": "Poker",
+        "slug": "poker",
+        "description": "The Shatranj of the casino world. No skill involved, obviously. Just pure fate, bluffing, and the ability to keep a straight face after someone mentions your last race time. All in? Always. On second servings? Definitely.",
+        "sport_type": "Indoor",
+        "scheduled_date": "TBD",
+        "scheduled_time": "Night",
+        "venue": "Baati Bhawan Card Room (Coffee Table)",
+        "status": "upcoming",
+        "max_points": 12,
+        "icon": "🃏",
+    },
+    {
+        "name": "Bowling",
+        "slug": "bowling",
+        "description": "Ten pins. One ball. Infinite ways to embarrass yourself. Bowling at Baati Bhawan is less about strikes and more about the commentary from the bench. The gutter is not failure — it is a shortcut.",
+        "sport_type": "Outdoor",
+        "scheduled_date": "TBD",
+        "scheduled_time": "Evening",
+        "venue": "Bowling Alley (TBD)",
+        "status": "upcoming",
+        "max_points": 10,
+        "icon": "🎳",
+    },
 ]
 
 for e in events:
@@ -345,4 +375,5 @@ db.close()
 print("✅ Database seeded! Jai Baati Bhawan!")
 print(f"   Players: {len(players)}")
 print(f"   Events: {len(events)}")
+print(f"   Default password for all players: {DEFAULT_PASSWORD}")
 print(f"   Rules: {len(rules)}")

@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
+import { useAuth } from '../context/AuthContext'
 
 const navLinks = [
   { to: '/', label: 'Home' },
@@ -15,6 +16,13 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
   const location = useLocation()
+  const navigate = useNavigate()
+  const { user, isLoggedIn, logout } = useAuth()
+
+  const handleLogout = () => {
+    logout()
+    navigate('/')
+  }
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40)
@@ -87,9 +95,36 @@ export default function Navbar() {
 
         {/* CTA */}
         <div className="hidden lg:flex items-center gap-3">
-          <Link to="/register" className="neo-btn text-sm py-2 px-5 font-bold">
-            Register Now
-          </Link>
+          {isLoggedIn ? (
+            <div className="flex items-center gap-3">
+              <Link
+                to={`/players/${user.id}`}
+                className="flex items-center gap-2 px-3 py-1.5 rounded-xl border border-[rgba(255,107,0,0.25)] hover:border-[rgba(255,107,0,0.5)] transition-all"
+                style={{ background: 'rgba(255,107,0,0.08)' }}
+              >
+                <div className="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold overflow-hidden border border-[rgba(255,107,0,0.3)]"
+                  style={{ background: 'rgba(255,107,0,0.15)' }}>
+                  {user.photo_url
+                    ? <img src={user.photo_url} alt={user.name} className="w-full h-full object-cover" />
+                    : <span className="text-[#FF9933]">{user.name.charAt(0)}</span>
+                  }
+                </div>
+                <span className="text-sm font-semibold text-slate-200">{user.name}</span>
+              </Link>
+              <button onClick={handleLogout} className="neo-btn-outline text-sm py-2 px-4 font-bold">
+                Logout
+              </button>
+            </div>
+          ) : (
+            <div className="flex items-center gap-2">
+              <Link to="/login" className="neo-btn-outline text-sm py-2 px-4 font-bold">
+                Login
+              </Link>
+              <Link to="/register" className="neo-btn text-sm py-2 px-5 font-bold">
+                Register
+              </Link>
+            </div>
+          )}
         </div>
 
         {/* Mobile hamburger */}
@@ -129,9 +164,25 @@ export default function Navbar() {
                   {link.label}
                 </Link>
               ))}
-              <Link to="/register" className="neo-btn text-sm py-3 mt-2 text-center">
-                Register for BBO Games
-              </Link>
+              {isLoggedIn ? (
+                <div className="flex flex-col gap-2 mt-2">
+                  <Link to={`/players/${user.id}`} className="neo-btn-outline text-sm py-3 text-center">
+                    My Profile ({user.name})
+                  </Link>
+                  <button onClick={handleLogout} className="neo-btn text-sm py-3 text-center w-full">
+                    Logout
+                  </button>
+                </div>
+              ) : (
+                <div className="flex flex-col gap-2 mt-2">
+                  <Link to="/login" className="neo-btn-outline text-sm py-3 text-center">
+                    Login
+                  </Link>
+                  <Link to="/register" className="neo-btn text-sm py-3 text-center">
+                    Register for BBO Games
+                  </Link>
+                </div>
+              )}
             </div>
           </motion.div>
         )}

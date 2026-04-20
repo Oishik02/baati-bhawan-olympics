@@ -18,6 +18,7 @@ class Player(Base):
     special_move = Column(String(200), nullable=True)
     weakness = Column(String(200), nullable=True)
     battle_cry = Column(String(300), nullable=True)
+    password_hash = Column(String(500), nullable=True)
     created_at = Column(DateTime(timezone=True), server_default=func.now())
 
     scores = relationship("Score", back_populates="player")
